@@ -71,23 +71,37 @@ let shoppingListItems = ['Beans', 'Corn', 'Peaches', 'Ham', 'Tomato sauce', 'Sou
 
 //array for the stock on shelf 1
 const shelf1Stock = [
-    { name: 'Beans', draw: drawBeans, price: '$3' },
-    { name: 'Corn', draw: drawCorn, price: '$2' },
-    { name: 'Peaches', draw: drawPeaches, price: '$4' },
-    { name: 'Peas', draw: drawPeas, price: '$2' },
+    { name: 'Beans', draw: drawBeans, price: 3 },
+    { name: 'Corn', draw: drawCorn, price: 2 },
+    { name: 'Peaches', draw: drawPeaches, price: 4 },
+    { name: 'Peas', draw: drawPeas, price: 2 },
+]
+
+const shelf1Stock2 = [
+    { name: 'Beans', draw: drawBeans, price: 3 },
+    { name: 'Corn', draw: drawCorn, price: 2 },
+    { name: 'Peaches', draw: drawPeaches, price: 4 },
+    { name: 'Peas', draw: drawPeas, price: 2 },
 ]
 
 //array for the stock on shelf 2
 const shelf2Stock = [
-    { name: 'Ham', draw: drawHam, price: '$13' },
-    { name: 'TomatoSauce', draw: drawTomatoSauce, price: '$4' },
-    { name: 'Soup', draw: drawSoup, price: '$5' },
-    { name: 'Tuna', draw: drawTuna, price: '$10' },
+    { name: 'Ham', draw: drawHam, price: 13 },
+    { name: 'Tomato sauce', draw: drawTomatoSauce, price: 4 },
+    { name: 'Soup', draw: drawSoup, price: 5 },
+    { name: 'Tuna', draw: drawTuna, price: 10 },
+]
+
+const shelf2Stock2 = [
+    { name: 'Ham', draw: drawHam, price: 13 },
+    { name: 'Tomato sauce', draw: drawTomatoSauce, price: 4 },
+    { name: 'Soup', draw: drawSoup, price: 5 },
+    { name: 'Tuna', draw: drawTuna, price: 10 },
 ]
 
 //array for the stock on the middle shelf (but i havent finished drawing the stock on this shelf yet)
 const shelfMiddleStock = [
-    // { name: 'IceCream', draw: drawIceCream },
+    // { name: 'Ice cream', draw: drawIceCream },
     // { name: 'Cookies', draw: drawCookies },
     // { name: 'Mochi', draw: drawMochi },
 ]
@@ -112,9 +126,12 @@ function setup() {
         choice = shuffle(shoppingListItems).slice(0, 10);
     }
 
-    // for(let product of itemsOnSale){
-    //     stockChoice = 
-    // }
+    //shuffle the original stock array
+    shuffle(shelf1Stock, true)
+    shuffle(shelf1Stock2, true)
+
+    shuffle(shelf2Stock, true)
+    shuffle(shelf2Stock2, true)
 
 }
 
@@ -155,6 +172,20 @@ function draw() {
     }
 }
 
+//----------------------------------------------------------------------------------------------//
+
+//DRAWING THE STOCK
+
+function drawStock(shelfStock, y) {
+    let slotWidth = 900 / shelfStock.length
+
+    for (let i = 0; i < shelfStock.length; i++) {
+        let item = shelfStock[i]
+        let x = 50 + slotWidth * i + slotWidth / 2
+
+        item.draw(x, y)
+    }
+}
 
 //----------------------------------------------------------------------------------------------//
 
@@ -343,8 +374,8 @@ function drawShelf1() {
 
     rect(50, 500, 900, 200)
 
-    fill('red')
-    rect(60, 300, 80, 100)
+    drawStock(shelf1Stock, 340)
+    drawStock(shelf1Stock2, 640)
 
     noStroke()
     fill(255, 250, 250)
@@ -370,6 +401,9 @@ function drawShelf2() {
     rect(50, 200, 900, 200)
 
     rect(50, 500, 900, 200)
+
+    drawStock(shelf2Stock, 340)
+    drawStock(shelf2Stock2, 640)
 
     // rect(0, 0, 100, 100)
 
@@ -463,6 +497,12 @@ function mouseClicked() {
         }
     }
 
+    // if (sceneSelect.shelf2 === true) {
+    //     if (shelf2Stock.name === 'Tuna') {
+    //         print('tuna')
+    //     }
+    // }
+
     // print(mouseX, mouseY)
 }
 
@@ -537,9 +577,9 @@ function keyTyped() {
 //     }
 // }
 
-//----------------------------------------------------------------------------------------------//
+// //----------------------------------------------------------------------------------------------//
 
-// FOOD STOCK FUNCTIONS
+// // FOOD STOCK FUNCTIONS
 
 function drawBeans(x, y) {
     //beans
@@ -751,4 +791,4 @@ function drawTuna(x, y) {
     pop()
 }
 
-//MISING ICE CREAM, COOKIES AND MOCHI
+// //MISING ICE CREAM, COOKIES AND MOCHI
