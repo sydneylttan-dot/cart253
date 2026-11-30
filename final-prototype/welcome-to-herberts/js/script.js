@@ -31,6 +31,12 @@
  * - add a cart view
  * - when the player leaves the grocery shop, a screen appears saying that they walked home and then boom
  * - herbert the goldfish appears
+ * 
+ * 
+ * - NEED TO:
+ * - finish the array randomizers and find a way to draw the functions
+ * - add minigames
+ * - add fish if possible
  */
 
 "use strict";
@@ -54,289 +60,36 @@ let sceneSelect = {
     shelfMiddle: false
 }
 
-let bal = 0
+//player's current balance
+let bal = 70
+
+//bool to indicate whether the player can still buy items or not
+let isBroke = false
 
 
 let shoppingListItems = ['Beans', 'Corn', 'Peaches', 'Ham', 'Tomato sauce', 'Soup', 'Peas', 'Tuna', 'Ice cream', 'Cookies', 'Mochi']
 
-// let listItems = []
+//array for the stock on shelf 1
+const shelf1Stock = [
+    { name: 'Beans', draw: drawBeans, price: '$3' },
+    { name: 'Corn', draw: drawCorn, price: '$2' },
+    { name: 'Peaches', draw: drawPeaches, price: '$4' },
+    { name: 'Peas', draw: drawPeas, price: '$2' },
+]
 
-let itemsOnSale = [
+//array for the stock on shelf 2
+const shelf2Stock = [
+    { name: 'Ham', draw: drawHam, price: '$13' },
+    { name: 'TomatoSauce', draw: drawTomatoSauce, price: '$4' },
+    { name: 'Soup', draw: drawSoup, price: '$5' },
+    { name: 'Tuna', draw: drawTuna, price: '$10' },
+]
 
-    //beans
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //brown
-        fill1: {
-            r: 200,
-            g: 120,
-            b: 100,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
-    //corn
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
-    //peaches
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-    //ham
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
-    //tomato sauce
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
-    //soup
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
-    //peas
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
-    //tuna
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
-    //ice cream
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
-    //cookies
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
-    //mochi
-    {
-        x: undefined,
-        y: undefined,
-        width: 110,
-        height: {
-            1: 170,
-            2: 120,
-        },
-
-        //red
-        fill1: {
-            r: 255,
-            g: 0,
-            b: 0,
-        },
-
-        //white
-        fill2: {
-            r: 255,
-            g: 0,
-            b: 0,
-        }
-    },
-
+//array for the stock on the middle shelf (but i havent finished drawing the stock on this shelf yet)
+const shelfMiddleStock = [
+    // { name: 'IceCream', draw: drawIceCream },
+    // { name: 'Cookies', draw: drawCookies },
+    // { name: 'Mochi', draw: drawMochi },
 ]
 
 let choice
@@ -455,6 +208,10 @@ function moneyCounterDisplay() {
     fill(0)
     textSize(30)
     text('$' + bal, 760, 735)
+
+    if (bal <= 0) {
+        isBroke = true
+    }
 }
 
 function leaveConfirmationScreen() {
@@ -586,6 +343,9 @@ function drawShelf1() {
 
     rect(50, 500, 900, 200)
 
+    fill('red')
+    rect(60, 300, 80, 100)
+
     noStroke()
     fill(255, 250, 250)
     rect(75, 700, 300, 50)
@@ -680,6 +440,7 @@ function sceneManager() {
 //EVENTS
 
 function mouseClicked() {
+
     if (shoppingListToggle === false && mouseX > 675 && mouseX < 725 && mouseY > 700 && mouseY < 750) {
         shoppingListToggle = true
         // print('weewoo')
@@ -775,3 +536,219 @@ function keyTyped() {
 //         text(key, 100, 100)
 //     }
 // }
+
+//----------------------------------------------------------------------------------------------//
+
+// FOOD STOCK FUNCTIONS
+
+function drawBeans(x, y) {
+    //beans
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(200)
+    rect(x - 40, y - 60, 80, 120)
+    fill(225)
+    rect(x - 40, y - 55, 80, 110)
+    fill(200, 120, 100)
+    rect(x - 40, y - 55, 80, 45)
+    fill(225)
+    strokeWeight(5)
+    stroke(160, 210, 210)
+    quad(x - 30, y - 30, x + 30, y - 30, x + 25, y + 30, x - 25, y + 30)
+    fill(40)
+    noStroke()
+    textAlign(CENTER, CENTER)
+    textSize(12)
+    textStyle(BOLD)
+    text('BEANS', x, y)
+    pop()
+}
+
+function drawCorn(x, y) {
+    //corn
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(200)
+    rect(x - 40, y - 60, 80, 120)
+    fill(220, 200, 120)
+    rect(x - 40, y - 55, 80, 110)
+    fill(80, 150, 80)
+    rect(x - 40, y - 55, 80, 70)
+    fill(180, 20, 20)
+    strokeWeight(5)
+    stroke(190, 180, 60)
+    quad(x - 30, y - 30, x + 30, y - 30, x + 25, y + 30, x - 25, y + 30)
+    fill(250)
+    noStroke()
+    textAlign(CENTER, CENTER)
+    textSize(12)
+    textStyle(BOLD)
+    text('CORN', x, y)
+    pop()
+}
+
+function drawPeaches(x, y) {
+    //peaches
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(200)
+    rect(x - 40, y - 60, 80, 120)
+    fill(235, 143, 113)
+    rect(x - 40, y - 55, 80, 110)
+    fill(80, 120, 80)
+    rect(x - 40, y - 55, 80, 60)
+    fill(191, 26, 4)
+    strokeWeight(5)
+    stroke(220, 190, 80)
+    ellipse(x, y - 25, 65, 40)
+    fill(250)
+    noStroke()
+    textAlign(CENTER, CENTER)
+    textSize(11)
+    textStyle(BOLD)
+    text('PEACHES', x, y - 25)
+    pop()
+}
+
+function drawHam(x, y) {
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(200)
+    rect(x - 40, y - 60, 80, 120)
+    fill(7, 11, 122)
+    rect(x - 40, y - 55, 80, 33)
+    rect(x - 40, y - 17, 80, 33)
+    rect(x - 40, y + 21, 80, 33)
+
+    strokeWeight(5)
+    stroke(220, 190, 80)
+
+    fill(250, 223, 50)
+    noStroke()
+    textAlign(CENTER, CENTER)
+    textSize(14)
+    textStyle(BOLD)
+    text('HAM', x, y - 39)
+    text('HAM', x, y - 1)
+    text('HAM', x, y + 37)
+    pop()
+}
+
+function drawTomatoSauce(x, y) {
+    // tomato sauce
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(200)
+    rect(x - 40, y - 60, 80, 120)
+    fill(220, 50, 50)
+    rect(x - 40, y - 55, 80, 110)
+    fill(80, 120, 80)
+    rect(x - 40, y - 55, 80, 70)
+    fill(180, 20, 20)
+    strokeWeight(5)
+    stroke(220, 190, 80)
+    quad(x - 30, y - 30, x + 30, y - 30, x + 25, y + 30, x - 25, y + 30)
+    fill(250)
+    noStroke()
+    textAlign(CENTER, CENTER)
+    textSize(12)
+    textStyle(BOLD)
+    text('TOMATO\nSAUCE', x, y)
+    pop()
+}
+
+function drawSoup(x, y) {
+    //beans
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(200)
+    rect(x - 40, y - 60, 80, 120)
+    fill(225)
+    rect(x - 40, y - 55, 80, 110)
+    fill(184, 21, 9)
+    rect(x - 40, y - 55, 80, 45)
+    fill(201, 161, 0)
+    circle(x, y - 10, 10)
+
+    fill(255)
+    noStroke()
+    textAlign(CENTER, CENTER)
+    textSize(12)
+    textStyle(BOLD)
+    text('HERBERT\'S', x, y - 30)
+
+    fill(184, 21, 9)
+    textSize(10)
+    text('soup', x, y + 7)
+    text('soupe', x, y + 19)
+    pop()
+}
+
+function drawPeas(x, y) {
+    //corn
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(200)
+    rect(x - 40, y - 60, 80, 120)
+    fill(43, 130, 56)
+    rect(x - 40, y - 55, 80, 110)
+    fill(216, 242, 241)
+    rect(x - 40, y - 55, 80, 50)
+    fill(43, 130, 56)
+    triangle(x - 40, y - 20, x - 40, y + 10, x + 10, y - 10)
+    triangle(x + 40, y - 15, x + 40, y + 10, x - 10, y - 3)
+
+    fill(21, 158, 46)
+    noStroke()
+    textAlign(CENTER, CENTER)
+    textSize(12)
+    textStyle(BOLD)
+    text('HERBERT\'S', x, y - 30)
+
+
+    fill(255)
+    rect(x - 30, y + 10, 60, 30)
+    fill(184, 13, 7)
+    textSize(10)
+    text('sweet\npeas', x, y + 25)
+    pop()
+}
+
+function drawTuna(x, y) {
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(200)
+    rect(x - 40, y - 60, 80, 120)
+    fill(237, 130, 116)
+    rect(x - 40, y - 55, 80, 33)
+    rect(x - 40, y - 17, 80, 33)
+    rect(x - 40, y + 21, 80, 33)
+
+    strokeWeight(3)
+    stroke(46, 121, 242)
+
+    fill(20, 39, 184)
+    rect(x - 30, y - 50, 60, 23)
+    rect(x - 30, y - 12, 60, 23)
+    rect(x - 30, y + 26, 60, 23)
+
+    fill(227, 141, 30)
+    noStroke()
+    textAlign(CENTER, CENTER)
+    textSize(14)
+    textStyle(BOLD)
+    text('TUNA', x, y - 39)
+    text('TUNA', x, y - 1)
+    text('TUNA', x, y + 37)
+    pop()
+}
+
+//MISING ICE CREAM, COOKIES AND MOCHI
