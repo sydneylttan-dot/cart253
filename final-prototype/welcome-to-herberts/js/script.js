@@ -34,9 +34,10 @@
  * 
  * 
  * - NEED TO:
- * - finish the array randomizers and find a way to draw the functions
+ * - finish the array randomizers and find a way to draw the functions DONE
  * - add minigames
  * - add fish if possible
+ * - IF HERB IS TRUE, PRINT THE GOLDFISH
  */
 
 "use strict";
@@ -46,12 +47,19 @@
 
 //VARIABLES
 
+//whether the shopping list is on screen or not
 let shoppingListToggle = false
 
+//whether the UI for leaving confirmation is on screen or not
 let leaveConfirmationDisplay = false;
 
+//becomes true if the player answer 'yes' to wanting to leave
 let canCheckOut = false;
 
+//fish if true
+let herb = false;
+
+//bools for the scene that is currently on screen
 let sceneSelect = {
     shopFront: true,
     interior: false,
@@ -66,10 +74,10 @@ let bal = 70
 //bool to indicate whether the player can still buy items or not
 let isBroke = false
 
-
+//array of items for the shopping list
 let shoppingListItems = ['Beans', 'Corn', 'Peaches', 'Ham', 'Tomato sauce', 'Soup', 'Peas', 'Tuna', 'Ice cream', 'Cookies', 'Mochi']
 
-//array for the stock on shelf 1
+//array for the top row of items on shelf 1
 const shelf1Stock = [
     { name: 'Beans', draw: drawBeans, price: 3 },
     { name: 'Corn', draw: drawCorn, price: 2 },
@@ -77,6 +85,7 @@ const shelf1Stock = [
     { name: 'Peas', draw: drawPeas, price: 2 },
 ]
 
+//array for the bottom row of items on shelf 1
 const shelf1Stock2 = [
     { name: 'Beans', draw: drawBeans, price: 3 },
     { name: 'Corn', draw: drawCorn, price: 2 },
@@ -84,7 +93,7 @@ const shelf1Stock2 = [
     { name: 'Peas', draw: drawPeas, price: 2 },
 ]
 
-//array for the stock on shelf 2
+//array for the top stock on shelf 2
 const shelf2Stock = [
     { name: 'Ham', draw: drawHam, price: 13 },
     { name: 'Tomato sauce', draw: drawTomatoSauce, price: 4 },
@@ -92,6 +101,7 @@ const shelf2Stock = [
     { name: 'Tuna', draw: drawTuna, price: 10 },
 ]
 
+//array for the bottom stock on shelf 2
 const shelf2Stock2 = [
     { name: 'Ham', draw: drawHam, price: 13 },
     { name: 'Tomato sauce', draw: drawTomatoSauce, price: 4 },
@@ -99,16 +109,50 @@ const shelf2Stock2 = [
     { name: 'Tuna', draw: drawTuna, price: 10 },
 ]
 
-//array for the stock on the middle shelf (but i havent finished drawing the stock on this shelf yet)
+//array for the top stock on the middle shelf (for day)
 const shelfMiddleStock = [
-    // { name: 'Ice cream', draw: drawIceCream },
-    // { name: 'Cookies', draw: drawCookies },
-    // { name: 'Mochi', draw: drawMochi },
+    { name: 'Ice cream', draw: drawIceCream, price: 8 },
+    { name: 'Cookies', draw: drawCookies, price: 5 },
+    { name: 'Mochi', draw: drawMochi, price: 10 },
 ]
 
-let choice
+//array for the middle stock on the middle shelf (for day)
+const shelfMiddleStock2 = [
+    { name: 'Ice cream', draw: drawIceCream, price: 8 },
+    { name: 'Cookies', draw: drawCookies, price: 5 },
+    { name: 'Mochi', draw: drawMochi, price: 10 },
+]
 
-let stockChoice
+//array for the bottom stock on the middle shelf (for day)
+const shelfMiddleStock3 = [
+    { name: 'Ice cream', draw: drawIceCream, price: 8 },
+    { name: 'Cookies', draw: drawCookies, price: 5 },
+    { name: 'Mochi', draw: drawMochi, price: 10 },
+]
+
+//arrays for the night variant of the freezer slot (top)
+const shelfMiddleStockN = [
+    { name: 'Ice cream', draw: drawIceCream, price: 8 },
+    { name: 'Cookies', draw: drawCookies, price: 5 },
+    { name: 'Mochi', draw: drawMochi, price: 10 },
+]
+
+//arrays for the night variant of the freezer slot (middle)
+const shelfMiddleStock2N = [
+    { name: 'Ice cream', draw: drawIceCream, price: 8 },
+    { name: 'Cookies', draw: drawCookies, price: 5 },
+    { name: 'Mochi', draw: drawMochi, price: 10 },
+]
+
+//arrays for the night variant of the freezer slot (bottom)
+const shelfMiddleStock3N = [
+    { name: 'Ice cream', draw: drawIceCream, price: 8 },
+    { name: 'Cookies', draw: drawCookies, price: 5 },
+    { name: 'Mochi', draw: drawMochi, price: 10 },
+]
+
+//for the shopping list randomizer
+let choice
 
 //----------------------------------------------------------------------------------------------//
 
@@ -122,16 +166,21 @@ function setup() {
 
     // let randomShoppingListItems = random(shoppingListItems)
 
+    //shuffles the item list
     for (let item of shoppingListItems) {
         choice = shuffle(shoppingListItems).slice(0, 10);
     }
 
-    //shuffle the original stock array
+    //shuffle the original stock arrays
     shuffle(shelf1Stock, true)
     shuffle(shelf1Stock2, true)
 
     shuffle(shelf2Stock, true)
     shuffle(shelf2Stock2, true)
+
+    shuffle(shelfMiddleStock, true)
+    shuffle(shelfMiddleStock2, true)
+    shuffle(shelfMiddleStock3, true)
 
 }
 
@@ -141,7 +190,7 @@ function setup() {
 //DRAW LOOP
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * draw bg, call UI functions, calls the function that manages the scenes
 */
 function draw() {
     background(220, 210, 200)
@@ -162,29 +211,45 @@ function draw() {
 
     // print(sceneSelect.interior, key, leaveConfirmationDisplay)
 
-    // for (let item of shoppingListItems) {
-    //     choice = random(shoppingListItems)
-    //     text(choice, 100, 100)
-    // }
-
     if (leaveConfirmationDisplay === true) {
         leaveConfirmationScreen()
+    }
+
+    if (canCheckOut === true) {
+        herb = true
     }
 }
 
 //----------------------------------------------------------------------------------------------//
 
-//DRAWING THE STOCK
+//DRAWING THE RANDOMIZED STOCK
 
-function drawStock(shelfStock, y) {
+function drawStock(shelfStock, y, y2) {
     let slotWidth = 900 / shelfStock.length
 
+    //draws all of the items on the shelf in a randomized order
     for (let i = 0; i < shelfStock.length; i++) {
         let item = shelfStock[i]
         let x = 50 + slotWidth * i + slotWidth / 2
 
         item.draw(x, y)
+
+        //writes the price of each item below it
+        push()
+        fill(40)
+        noStroke()
+        textAlign(CENTER, CENTER)
+        textSize(20)
+        text('$' + item.price, x, y + y2)
+        pop()
     }
+
+    // for (let i = 0; i < shelfStock.length; i++) {
+    //     let priceTag = shelfStock[i]
+    //     let x = 50 + slotWidth * i + slotWidth / 2
+
+    //     priceTag.draw(x, y)
+    // }
 }
 
 //----------------------------------------------------------------------------------------------//
@@ -192,28 +257,48 @@ function drawStock(shelfStock, y) {
 //UI ELEMENTS
 
 function shoppingListButton() {
+    //rect in the back
     noStroke()
     fill(255, 250, 250)
-    rect(675, 700, 50, 50)
+    rect(675, 30, 50, 50, 10)
+
+    //circles
+    fill(50, 40, 40)
+    circle(685, 45, 5)
+    circle(685, 65, 5)
+
+    //lines
+    push()
+    strokeWeight(5)
+    stroke(50, 40, 40)
+    line(695, 45, 715, 45)
+    line(695, 65, 715, 65)
+    pop()
 }
 
 function shoppingListDisplay() {
 
+    //displays the shopping list
     if (shoppingListToggle === true) {
         noStroke()
 
+        //layer in the bg to lower the opacity of the rest of the screen
+        push()
         fill(0, 0, 0, 50)
         rect(0, 0, 1000, 800)
 
+        //paper
         fill(255, 250, 250)
         rect(250, 100, 500, 600)
 
+        //text with the randomized order
         fill(0)
         textSize(30)
         textLeading(45)
         text('Shopping List:', 280, 180)
         textSize(25)
         text(choice.join("\n"), 280, 230)
+        pop()
     }
 
 }
@@ -223,7 +308,7 @@ function shoppingListCloseButton() {
     //button
     noStroke()
     fill(255, 250, 250)
-    rect(900, 50, 50, 50)
+    rect(900, 50, 50, 50, 10)
 
     //X
     fill(50, 40, 40)
@@ -232,15 +317,18 @@ function shoppingListCloseButton() {
 }
 
 function moneyCounterDisplay() {
+    //rect
     noStroke()
     fill(255, 250, 250)
-    rect(750, 700, 200, 50)
+    rect(750, 30, 200, 50, 10)
 
+    //text
     fill(0)
     textSize(30)
-    text('$' + bal, 760, 735)
+    text('$' + bal, 760, 65)
 
-    if (bal <= 0) {
+    //makes sure the player can't go below $0
+    if (bal <= 2) {
         isBroke = true
     }
 }
@@ -251,6 +339,7 @@ function leaveConfirmationScreen() {
     fill(0, 0, 0, 50)
     rect(0, 0, 1000, 800)
 
+    //draws the notification
     push()
     rectMode(CENTER)
     fill(255)
@@ -261,6 +350,7 @@ function leaveConfirmationScreen() {
     text('Yes', 400, 505)
     text('No', 600, 505)
     stroke(10)
+    strokeWeight(1)
     line(300, 460, 700, 460)
     line(500, 460, 500, 525)
     pop()
@@ -374,17 +464,18 @@ function drawShelf1() {
 
     rect(50, 500, 900, 200)
 
-    drawStock(shelf1Stock, 340)
-    drawStock(shelf1Stock2, 640)
+    //call the functions that draw the suffled stock
+    drawStock(shelf1Stock, 340, 80)
+    drawStock(shelf1Stock2, 640, 80)
 
     noStroke()
     fill(255, 250, 250)
-    rect(75, 700, 300, 50)
+    rect(75, 30, 300, 50, 10)
 
     fill(50, 40, 40)
     textAlign(LEFT)
     textSize(30)
-    text(key, 85, 735)
+    text(key, 85, 65)
 }
 
 function drawShelf2() {
@@ -402,8 +493,9 @@ function drawShelf2() {
 
     rect(50, 500, 900, 200)
 
-    drawStock(shelf2Stock, 340)
-    drawStock(shelf2Stock2, 640)
+    //call the functions that draw the suffled stock
+    drawStock(shelf2Stock, 340, 80)
+    drawStock(shelf2Stock2, 640, 80)
 
     // rect(0, 0, 100, 100)
 
@@ -427,14 +519,27 @@ function drawShelfMiddle() {
     fill(210)
     rect(50, 50, 900, 200)
 
-
     rect(50, 300, 900, 200)
 
     rect(50, 550, 900, 200)
+
+    //call the functions that draw the suffled stock
+    drawStock(shelfMiddleStock, 160, 110)
+    drawStock(shelfMiddleStock2, 410, 110)
+    drawStock(shelfMiddleStock3, 660, 110)
 }
 
 function drawCheckOut() {
+    push()
 
+    fill(40)
+    rect(0, 0, 1000, 800)
+
+    fill(255)
+    textAlign(CENTER, CENTER)
+    textSize(60)
+    text('You head home...', width / 2, height / 2)
+    pop()
 }
 
 
@@ -475,16 +580,19 @@ function sceneManager() {
 
 function mouseClicked() {
 
-    if (shoppingListToggle === false && mouseX > 675 && mouseX < 725 && mouseY > 700 && mouseY < 750) {
+    //open the shopping list if the the player clicks on the shopping list button
+    if (shoppingListToggle === false && mouseX > 675 && mouseX < 725 && mouseY > 30 && mouseY < 80) {
         shoppingListToggle = true
         // print('weewoo')
     }
 
+    //close the shopping list if the player clicks on the X
     if (shoppingListToggle === true && mouseX > 900 && mouseX < 950 && mouseY > 50 && mouseY < 100) {
         shoppingListToggle = false
         // print('ah')
     }
 
+    //leads the player to the next scene if they answer that they wanna leave
     if (leaveConfirmationDisplay === true) {
         if (mouseX > 300 && mouseX < 500 && mouseY > 460 && mouseY < 525) {
             canCheckOut = true
@@ -492,6 +600,7 @@ function mouseClicked() {
             print('yay')
         }
 
+        //closes the notification if the player answers 'no'
         if (mouseX > 500 && mouseX < 700 && mouseY > 460 && mouseY < 525) {
             leaveConfirmationDisplay = false
         }
@@ -511,11 +620,11 @@ function keyTyped() {
 
     //shopping list on/off
     //wanted to make it close on esc, did not work so changed to l
-    if (key === 'l' && shoppingListToggle === true) {
-        shoppingListToggle = false
-    } else if (key === 'l' && shoppingListToggle === false) {
-        shoppingListToggle = true
-    }
+    // if (key === 'l' && shoppingListToggle === true) {
+    //     shoppingListToggle = false
+    // } else if (key === 'l' && shoppingListToggle === false) {
+    //     shoppingListToggle = true
+    // }
 
 
     //temporary scene changes (will change to point and click later)
@@ -788,6 +897,33 @@ function drawTuna(x, y) {
     text('TUNA', x, y - 39)
     text('TUNA', x, y - 1)
     text('TUNA', x, y + 37)
+    pop()
+}
+
+function drawIceCream(x, y) {
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(255)
+    rect(x - 50, y - 70, 100, 160)
+    pop()
+}
+
+function drawCookies(x, y) {
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(100)
+    rect(x - 50, y - 70, 100, 160)
+    pop()
+}
+
+function drawMochi(x, y) {
+    push()
+    noStroke();
+    rectMode(CORNER);
+    fill(0)
+    rect(x - 50, y - 70, 100, 160)
     pop()
 }
 
