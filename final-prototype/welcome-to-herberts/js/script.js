@@ -672,6 +672,10 @@ function keyTyped() {
         leaveConfirmationDisplay = true
     }
 
+    // if (sceneSelect.shel1 === true) {
+    //     user
+    // }
+
 }
 
 
