@@ -154,6 +154,9 @@ const shelfMiddleStock3N = [
 //for the shopping list randomizer
 let choice
 
+//detect what the player is typing in shelf 1
+let userTyping = "";
+
 //----------------------------------------------------------------------------------------------//
 
 //SETUP
@@ -475,7 +478,7 @@ function drawShelf1() {
     fill(50, 40, 40)
     textAlign(LEFT)
     textSize(30)
-    text(key, 85, 65)
+    text(userTyping, 85, 65)
 }
 
 function drawShelf2() {
@@ -672,9 +675,25 @@ function keyTyped() {
         leaveConfirmationDisplay = true
     }
 
-    // if (sceneSelect.shel1 === true) {
-    //     user
-    // }
+    if (sceneSelect.shelf1 === true) {
+        userTyping += event.key
+
+        if(keyCode === 8) {
+                print('back')
+            }
+
+       //add backspace button
+        for(let items of shelf1Stock) {
+            if (userTyping === items.name.toLowerCase()) {
+                bal -= items.price
+                userTyping = ""
+            }
+
+            // if(userTyping === items.name.toLowerCase() && isBroke === true) {
+            //     userTyping = ""
+            // }
+        }
+    }
 
 }
 
