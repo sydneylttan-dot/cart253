@@ -703,6 +703,12 @@ function keyPressed() {
     if (event.key === 'Backspace') {
         userTyping = userTyping.slice(0, -1)
     }
+
+    if (event.key === 'Escape') {
+        if (shoppingListToggle === true) {
+            shoppingListToggle = false
+        }
+    }
 }
 
 
