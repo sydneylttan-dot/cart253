@@ -676,14 +676,16 @@ function keyTyped() {
     }
 
     if (sceneSelect.shelf1 === true) {
-        userTyping += event.key
+        if (/^[a-zA-Z]$/.test(event.key)) {
+            userTyping += event.key
+        }
 
-        if(keyCode === 8) {
-                print('back')
-            }
+        if (keyCode === 8) {
+            print('back')
+        }
 
-       //add backspace button
-        for(let items of shelf1Stock) {
+        //add backspace button
+        for (let items of shelf1Stock) {
             if (userTyping === items.name.toLowerCase()) {
                 bal -= items.price
                 userTyping = ""
@@ -695,6 +697,12 @@ function keyTyped() {
         }
     }
 
+}
+
+function keyPressed() {
+    if (event.key === 'Backspace') {
+        userTyping = userTyping.slice(0, -1)
+    }
 }
 
 
