@@ -181,6 +181,9 @@ function setup() {
     shuffle(shelf2Stock, true)
     shuffle(shelf2Stock2, true)
 
+    stockLayout(shelf2Stock, 340)
+    stockLayout(shelf2Stock2, 340)
+
     shuffle(shelfMiddleStock, true)
     shuffle(shelfMiddleStock2, true)
     shuffle(shelfMiddleStock3, true)
@@ -252,6 +255,18 @@ function drawStock(shelfStock, y, y2) {
         pop()
     }
 
+    // for (let item of stock) {
+    //     if (item.bought === true) continue
+    //     item.draw(item.x, item.y)
+    //     push()
+    //     fill(40)
+    //     noStroke()
+    //     textAlign(CENTER, CENTER)
+    //     textSize(20)
+    //     text('$' + item.price, x, y + y2)
+    //     pop()
+    // }
+
     // for (let i = 0; i < shelfStock.length; i++) {
     //     let priceTag = shelfStock[i]
     //     let x = 50 + slotWidth * i + slotWidth / 2
@@ -259,6 +274,33 @@ function drawStock(shelfStock, y, y2) {
     //     priceTag.draw(x, y)
     // }
 }
+
+function stockLayout(stock, y) {
+    let slotWidth = 900 / stock.length
+
+    for (let i = 0; i < stock.length; i++) {
+        stock[i].x = 50 + slotWidth * i + slotWidth / 2
+        stock[i].y = y
+        stock[i].bought = false
+    }
+}
+
+function drawStock2(stock) {
+    for (let item of stock) {
+        if (item.bought === true) continue
+        item.draw(item.x, item.y)
+
+        push()
+        fill(40)
+        noStroke()
+        textAlign(CENTER, CENTER)
+        textSize(20)
+        text('$' + item.price, x, y + y2)
+        pop()
+    }
+}
+
+
 
 //----------------------------------------------------------------------------------------------//
 
@@ -631,6 +673,15 @@ function mouseClicked() {
     //         print('tuna')
     //     }
     // }
+
+    if (sceneSelect.shelf2 === true) {
+        for (let items of shelf2Stock && shelf2Stock2) {
+            if (items.bought === false && mouseX > items.x - 40 && mouseX < items.x + 40 && mouseY > items.y - 60 && mouseY < items.y + 60) {
+                items.bought = true
+                bal -= items.price
+            }
+        }
+    }
 
     // print(mouseX, mouseY)
 }
