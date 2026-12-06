@@ -72,7 +72,7 @@ let sceneSelect = {
 let bal = 70
 
 //bool to indicate whether the player can still buy items or not
-let isBroke = false
+let canBuy = true
 
 //array of items for the shopping list
 let shoppingListItems = ['Beans', 'Corn', 'Peaches', 'Ham', 'Tomato sauce', 'Soup', 'Peas', 'Tuna', 'Ice cream', 'Cookies', 'Mochi']
@@ -221,6 +221,11 @@ function draw() {
     if (canCheckOut === true) {
         herb = true
     }
+
+    if (canBuy === false) {
+        youreBroke()
+    }
+
 }
 
 //----------------------------------------------------------------------------------------------//
@@ -332,7 +337,7 @@ function moneyCounterDisplay() {
 
     //makes sure the player can't go below $0
     if (bal <= 2) {
-        isBroke = true
+        canBuy = false
     }
 }
 
@@ -359,6 +364,14 @@ function leaveConfirmationScreen() {
     pop()
 }
 
+function youreBroke() {
+    push()
+    textAlign(LEFT)
+    fill(255, 0, 0)
+    textSize(30)
+    text('Oops, seems like\nyou\'re out of money!', 85, 65)
+    pop()
+}
 
 //----------------------------------------------------------------------------------------------//
 
@@ -453,6 +466,10 @@ function drawInterior() {
 }
 
 function drawShelf1() {
+
+    //typing minigame specific stuff
+    typingDetector()
+
     //bg
     fill(170, 140, 130)
     rect(0, 0, 1000, 800)
@@ -675,13 +692,9 @@ function keyTyped() {
         leaveConfirmationDisplay = true
     }
 
-    if (sceneSelect.shelf1 === true) {
+    if (sceneSelect.shelf1 === true && canBuy === true) {
         if (/^[a-zA-Z]$/.test(event.key)) {
             userTyping += event.key
-        }
-
-        if (keyCode === 8) {
-            print('back')
         }
 
         //add backspace button
@@ -691,10 +704,8 @@ function keyTyped() {
                 userTyping = ""
             }
 
-            // if(userTyping === items.name.toLowerCase() && isBroke === true) {
-            //     userTyping = ""
-            // }
         }
+
     }
 
 }
@@ -702,12 +713,22 @@ function keyTyped() {
 function keyPressed() {
     if (event.key === 'Backspace') {
         userTyping = userTyping.slice(0, -1)
+        return false
     }
 
     if (event.key === 'Escape') {
         if (shoppingListToggle === true) {
             shoppingListToggle = false
         }
+    }
+}
+
+//not an event but related to an event so here it is
+function typingDetector() {
+    if (userTyping.length > 10) {
+        canBuy = false
+    } else {
+        canBuy = true
     }
 }
 
