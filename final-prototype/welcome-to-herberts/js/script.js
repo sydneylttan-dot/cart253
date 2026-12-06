@@ -421,6 +421,8 @@ function youreBroke() {
 
 function drawShopFront() {
 
+    push()
+
     //bg
     fill(200, 220, 255)
     rect(0, 0, 1000, 800)
@@ -455,17 +457,41 @@ function drawShopFront() {
     rect(100, 250, 800, 50)
     quad(200, 100, 800, 100, 900, 250, 100, 250)
 
-    //door
-    // fill(190)
-    // stroke(40)
-    // strokeWeight(20)
-    // rect(400, 350, 200, 300)
+    // door
+    fill(190)
+    stroke(40)
+    strokeWeight(20)
+    rect(350, 400, 150, 250)
+    rect(500, 400, 150, 250)
 
-    //text
-    // fill(255)
-    // textAlign(CENTER)
-    // textSize(30)
-    // text('GROCERIES', width / 2, 280)
+    //lil basket things
+    noStroke()
+    fill(110, 86, 65)
+    rect(120, 560, 200, 100)
+    rect(680, 560, 200, 100)
+
+    //green circle plant things
+    fill(80, 156, 67)
+    circle(160, 560, 50)
+    circle(200, 580, 48)
+    fill(36, 92, 45)
+    circle(225, 550, 41)
+    circle(250, 568, 56)
+    fill(80, 156, 67)
+    circle(286, 580, 48)
+
+    fill(110, 86, 65)
+    rect(120, 580, 200, 80)
+    rect(680, 580, 200, 80)
+
+    // // text
+    noStroke()
+    fill(255)
+    textAlign(CENTER)
+    textSize(30)
+    text('GROCERIES', width / 2, 280)
+
+    pop()
 
 }
 
