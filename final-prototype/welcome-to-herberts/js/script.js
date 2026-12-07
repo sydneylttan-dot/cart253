@@ -470,16 +470,43 @@ function drawShopFront() {
     rect(120, 560, 200, 100)
     rect(680, 560, 200, 100)
 
-    //green circle plant things
-    fill(80, 156, 67)
+    //green circle plant things (left)
+    fill(46, 112, 56)
     circle(160, 560, 50)
-    circle(200, 580, 48)
     fill(36, 92, 45)
     circle(225, 550, 41)
+    fill(176, 34, 23) //this green thing
+    circle(280, 560, 30) // is actually red
+    fill(9, 79, 20)
+    circle(200, 580, 48)
+    fill(44, 122, 5)
     circle(250, 568, 56)
-    fill(80, 156, 67)
+    fill(194, 36, 23) // this one is also red
+    circle(229, 578, 30) //im sry i lied
+    fill(23, 97, 1)
     circle(286, 580, 48)
+    fill(9, 99, 23)
+    circle(167, 580, 60)
 
+    //green circle plant things (right)
+    fill(52, 97, 8)
+    circle(720, 569, 50)
+    fill(27, 107, 40)
+    circle(763, 556, 44)
+    fill(179, 29, 9) //not green
+    circle(813, 560, 30) //this thing right here
+    fill(39, 128, 6)
+    circle(853, 559, 39)
+    fill(80, 156, 67)
+    circle(844, 580, 54)
+    fill(44, 133, 17)
+    circle(747, 586, 56)
+    fill(35, 87, 10)
+    circle(797, 578, 48)
+    fill(156, 31, 14) //also not green
+    circle(792, 583, 32) //it's red
+
+    //front part of the boxes
     fill(110, 86, 65)
     rect(120, 580, 200, 80)
     rect(680, 580, 200, 80)
