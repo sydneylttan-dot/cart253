@@ -194,7 +194,7 @@ function setup() {
     shuffle(shelf2Stock2, true)
 
     stockLayout(shelf2Stock, 340)
-    stockLayout(shelf2Stock2, 340)
+    stockLayout(shelf2Stock2, 640)
 
     shuffle(shelfMiddleStock, true)
     shuffle(shelfMiddleStock2, true)
@@ -245,7 +245,7 @@ function draw() {
 
 //----------------------------------------------------------------------------------------------//
 
-//DRAWING THE RANDOMIZED STOCK
+//STOCK MANAGEMENT
 
 function drawStock(shelfStock, y, y2) {
     let slotWidth = 900 / shelfStock.length
@@ -265,6 +265,7 @@ function drawStock(shelfStock, y, y2) {
         textSize(20)
         text('$' + item.price, x, y + y2)
         pop()
+
     }
 
     // for (let item of stock) {
@@ -307,12 +308,14 @@ function drawStock2(stock) {
         noStroke()
         textAlign(CENTER, CENTER)
         textSize(20)
-        text('$' + item.price, x, y + y2)
+        text('$' + item.price, item.x, item.y + 80)
         pop()
     }
 }
 
-
+function purchaseItem(item) {
+    // if
+}
 
 //----------------------------------------------------------------------------------------------//
 
@@ -624,6 +627,9 @@ function drawShelf2() {
     drawStock(shelf2Stock, 340, 80)
     drawStock(shelf2Stock2, 640, 80)
 
+    drawStock2(shelf1Stock)
+    drawStock2(shelf1Stock2)
+
     // rect(0, 0, 100, 100)
 
     push()
@@ -740,10 +746,13 @@ function mouseClicked() {
     // }
 
     if (sceneSelect.shelf2 === true) {
-        for (let items of shelf2Stock && shelf2Stock2) {
-            if (items.bought === false && mouseX > items.x - 40 && mouseX < items.x + 40 && mouseY > items.y - 60 && mouseY < items.y + 60) {
-                items.bought = true
-                bal -= items.price
+
+        let allShelf2 = [...shelf2Stock, ...shelf2Stock2]
+
+        for (let item of allShelf2) {
+            if (item.bought === false && mouseX > item.x - 40 && mouseX < item.x + 40 && mouseY > item.y - 60 && mouseY < item.y + 60) {
+                item.bought = true
+                bal -= item.price
             }
         }
     }
@@ -848,21 +857,9 @@ function typingDetector() {
     }
 }
 
-
 //----------------------------------------------------------------------------------------------//
-//Scene specific stuff
 
-// function typingDisplay() {
-//     if (keyIsPressed === true) {
-//         fill(255)
-//         textSize(50)
-//         text(key, 100, 100)
-//     }
-// }
-
-// //----------------------------------------------------------------------------------------------//
-
-// // FOOD STOCK FUNCTIONS
+// FOOD STOCK FUNCTIONS
 
 function drawBeans(x, y) {
     //beans
@@ -1150,8 +1147,8 @@ function drawMochi(x, y) {
     fill(240, 202, 141);
     circle(x, y + 40, 90);
     fill(230, 165, 62);
-    strokeWeight(5);
     stroke(242, 221, 187);
+    strokeWeight(5);
     textAlign(CENTER, CENTER);
     textSize(18);
     textStyle(BOLD);
@@ -1172,5 +1169,3 @@ function drawMochi(x, y) {
 
     pop();
 }
-
-// //MISING ICE CREAM, COOKIES AND MOCHI
