@@ -38,6 +38,18 @@
  * - add minigames
  * - add fish if possible
  * - IF HERB IS TRUE, PRINT THE GOLDFISH
+ * 
+ * - strikethrough items in shopping list if bought?
+ * - add timegated stuff
+ * - add pewpew mechanics for the 2nd shelf
+ * - consider splice for the items on the shelf that have been bought
+ * - consider adding cart? but i really dont wanna draw one
+ * - add my boy herb (maybe find a way to straight up just add a link to the project?)
+ * - ive given up on fonts, it is what it is
+ * - should i improve the shelf view.......................
+ * - add a "items bought"?
+ * - give up on point and click, too much work to change everything
+ * - add controls at the bottom or in a separate tab
  */
 
 "use strict";
@@ -1063,30 +1075,102 @@ function drawTuna(x, y) {
 }
 
 function drawIceCream(x, y) {
-    push()
+    push();
     noStroke();
     rectMode(CORNER);
-    fill(255)
-    rect(x - 50, y - 70, 100, 160)
-    pop()
+    fill(30, 82, 150);
+    rect(x - 50, y - 70, 100, 160);
+    fill(109, 152, 209)
+    circle(x, y - 5, 80)
+    fill(143, 107, 71)
+    triangle(x - 14, y + 14, x + 23, y - 4, x + 36, y + 45)
+    fill(48, 33, 17)
+    circle(x, y - 5, 50)
+    fill(217, 194, 169)
+    circle(x + 5, y - 10, 30)
+    fill(158, 88, 44)
+    circle(x + 5, y - 9, 15)
+
+    textAlign(CENTER, CENTER)
+    textSize(14)
+    stroke(255, 230, 230)
+    strokeWeight(5)
+    textStyle(BOLD)
+    fill(207, 2, 2)
+    text('Ice Cream', x, y + 70)
+    pop();
 }
 
 function drawCookies(x, y) {
-    push()
+    push();
     noStroke();
     rectMode(CORNER);
-    fill(100)
-    rect(x - 50, y - 70, 100, 160)
+    fill(64, 39, 20);
+    rect(x - 50, y - 70, 100, 160);
+    fill(196, 31, 31)
+    triangle(x - 10, y - 50, x + 10, y - 50, x - 10, y - 20)
+    triangle(x + 10, y - 50, x - 10, y - 50, x + 10, y - 20)
+
+    push()
+    textAlign(CENTER, CENTER);
+    textSize(9);
+    textStyle(BOLD);
+    fill(255);
+    text("H's", x, y - 43);
     pop()
+
+    push()
+    textAlign(CENTER, CENTER)
+    textSize(14)
+    textStyle(BOLD)
+    text('Cookies', x, y - 5)
+    pop()
+
+    noStroke()
+    fill(125, 88, 65);
+    circle(x, y + 40, 60);
+    fill(84, 49, 27)
+    circle(x - 6, y + 57, 3)
+    circle(x + 15, y + 42, 5)
+    circle(x + 4, y + 36, 4)
+    circle(x - 11, y + 32, 6)
+    circle(x + 16, y + 58, 5)
+    circle(x + 1, y + 23, 6)
+    circle(x - 19, y + 48, 5)
+    pop();
 }
 
 function drawMochi(x, y) {
-    push()
+    push();
     noStroke();
     rectMode(CORNER);
-    fill(0)
-    rect(x - 50, y - 70, 100, 160)
-    pop()
+    fill(230, 165, 62);
+    rect(x - 50, y - 70, 100, 160);
+
+    fill(240, 202, 141);
+    circle(x, y + 40, 90);
+    fill(230, 165, 62);
+    strokeWeight(5);
+    stroke(242, 221, 187);
+    textAlign(CENTER, CENTER);
+    textSize(18);
+    textStyle(BOLD);
+    text("Mochi", x, y - 25);
+
+    noStroke();
+    fill(212, 128, 32);
+    quad(x - 49, y + 76, x + 11, y + 87, x + 47, y + 69, x - 1, y + 60);
+    fill(255);
+    quad(x - 43, y + 65, x + 29, y + 62, x + 49, y + 74, x - 29, y + 82);
+
+    strokeWeight(5);
+    stroke(242, 221, 187);
+    fill(247, 187, 89);
+    ellipse(x - 23, y + 60, 30, 20);
+    fill(242, 221, 187);
+    ellipse(x + 28, y + 58, 28, 25);
+
+    pop();
 }
 
 // //MISING ICE CREAM, COOKIES AND MOCHI
