@@ -177,8 +177,8 @@ let userTyping = "";
 //list of stuff that was bought
 let cart = []
 
+//variables for the cart text's size and leading so that they'll always fit inside the page (when there r too many items in the list)
 let cartTextSize = 25
-
 let cartTextLeading = 45
 
 //----------------------------------------------------------------------------------------------//
@@ -283,7 +283,7 @@ function draw() {
 
     // console.log(cart[0])
 
-    print(cart.length)
+    // print(cart.length)
 
 }
 
@@ -691,6 +691,16 @@ function drawInterior() {
     quad(0, 0, 250, 150, 250, 650, 0, 800)
     quad(1000, 0, 750, 150, 750, 650, 1000, 800)
 
+    //shelves separations???
+    fill(210, 210, 220)
+    quad(0, 160, 250, 240, 250, 260, 0, 207)
+    quad(0, 380, 250, 390, 250, 410, 0, 427)
+    quad(0, 610, 250, 530, 250, 550, 0, 657)
+
+    quad(1000, 160, 750, 240, 750, 260, 1000, 207)
+    quad(1000, 380, 750, 390, 750, 410, 1000, 427)
+    quad(1000, 610, 750, 530, 750, 550, 1000, 657)
+
 }
 
 function drawShelf1() {
@@ -912,7 +922,7 @@ function mouseClicked() {
         }
     }
 
-    // print(mouseX, mouseY)
+    print(mouseX, mouseY)
 }
 
 //will change later for point and click
