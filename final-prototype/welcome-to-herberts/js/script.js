@@ -206,6 +206,14 @@ function setup() {
     stockLayout(shelfMiddleStock2, 410)
     stockLayout(shelfMiddleStock3, 660)
 
+    shuffle(shelfMiddleStockN, true)
+    shuffle(shelfMiddleStock2N, true)
+    shuffle(shelfMiddleStock3N, true)
+
+    stockLayout(shelfMiddleStockN, 160)
+    stockLayout(shelfMiddleStock2N, 410)
+    stockLayout(shelfMiddleStock3N, 660)
+
 }
 
 
@@ -247,9 +255,9 @@ function draw() {
         youreBroke()
     }
 
-    currentHour = minute()
+    currentHour = hour()
 
-    print(currentHour)
+    // print(currentHour)
 
 }
 
@@ -333,7 +341,7 @@ function drawStock3(stock) {
         noStroke()
         textAlign(CENTER, CENTER)
         textSize(20)
-        text('$' + item.price, item.x, item.y + item.y2)
+        text('$' + item.price, item.x, item.y + 110)
         pop()
     }
 }
@@ -681,23 +689,31 @@ function drawShelfMiddle() {
 
     rect(50, 550, 900, 200)
 
-    if (currentHour < 37) {
-        //call the functions that draw the suffled stock
-        drawStock(shelfMiddleStock, 160, 110)
-        drawStock(shelfMiddleStock2, 410, 110)
-        drawStock(shelfMiddleStock3, 660, 110)
 
-        drawStock3(shelfMiddleStock)
-        drawStock3(shelfMiddleStock2)
-        drawStock3(shelfMiddleStock3)
-    } else if (currentHour > 39) {
-        drawStock(shelfMiddleStockN, 160, 110)
-        drawStock(shelfMiddleStock2N, 410, 110)
-        drawStock(shelfMiddleStock3N, 660, 110)
+    //this thing did not change the stock prices
+    // //set the stock for day/night (morning stock from 6am to 6pm / night stock from 6pm to 6am)
+    // if (currentHour >= 6 && currentHour <= 17) {
+    //     //call the functions that draw the suffled stock
+    //     drawStock(shelfMiddleStock, 160, 110)
+    //     drawStock(shelfMiddleStock2, 410, 110)
+    //     drawStock(shelfMiddleStock3, 660, 110)
 
-        drawStock3(shelfMiddleStockN)
-        drawStock3(shelfMiddleStock2N)
-        drawStock3(shelfMiddleStock3N)
+    //     drawStock3(shelfMiddleStock)
+    //     drawStock3(shelfMiddleStock2)
+    //     drawStock3(shelfMiddleStock3)
+    // } else if (currentHour >= 0 && currentHour <= 5 || currentHour >= 18 && currentHour <= 23) {
+    //     drawStock(shelfMiddleStockN, 160, 110)
+    //     drawStock(shelfMiddleStock2N, 410, 110)
+    //     drawStock(shelfMiddleStock3N, 660, 110)
+
+    //     drawStock3(shelfMiddleStockN)
+    //     drawStock3(shelfMiddleStock2N)
+    //     drawStock3(shelfMiddleStock3N)
+    // }
+
+    //new thing
+    for (let row of middleShelfShift()) {
+        drawStock3(row)
     }
 
 }
@@ -799,7 +815,7 @@ function mouseClicked() {
 
     if (sceneSelect.shelfMiddle === true) {
 
-        let allShelf3 = [...shelfMiddleStock, ...shelfMiddleStock2, ...shelfMiddleStock3]
+        let allShelf3 = middleShelfShift().flat()
 
         for (let item of allShelf3) {
             if (item.bought === false && mouseX > item.x - 40 && mouseX < item.x + 40 && mouseY > item.y - 60 && mouseY < item.y + 60) {
@@ -906,6 +922,14 @@ function typingDetector() {
         canBuy = false
     } else {
         canBuy = true
+    }
+}
+
+function middleShelfShift() {
+    if (currentHour >= 6 && currentHour <= 17) {
+        return [shelfMiddleStock, shelfMiddleStock2, shelfMiddleStock3]
+    } else {
+        return [shelfMiddleStockN, shelfMiddleStock2N, shelfMiddleStock3N]
     }
 }
 
