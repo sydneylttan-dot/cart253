@@ -18,7 +18,7 @@ This website will serve as a method for me to organize and document the projects
 
 All of my projects and prototypes will be added to this section. 
 
-Project 1: [![Project 1](./images/project1.png)](https://sydneylttan-dot.github.io/cart253/project1)
+Final Project: [![Welcome to Herbert's](./images/project1.png)](https://sydneylttan-dot.github.io/cart253/final-prototype)
 
 
 ## Assignments

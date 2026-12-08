@@ -59,6 +59,7 @@
 
 //VARIABLES
 
+//variable for the current hour (for stock swap)
 let currentHour = undefined
 
 //whether the shopping list is on screen or not
@@ -189,14 +190,14 @@ let timer = 0
 //SETUP
 
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+* set up arrays
 */
 function setup() {
     createCanvas(1000, 800)
 
     // let randomShoppingListItems = random(shoppingListItems)
 
-    //shuffles the item list
+    //shuffles the shopping list
     for (let item of shoppingListItems) {
         choice = shuffle(shoppingListItems).slice(0, 10);
     }
@@ -205,27 +206,34 @@ function setup() {
     shuffle(shelf1Stock, true)
     shuffle(shelf1Stock2, true)
 
+    //displaying the shelf stock
     stockLayout(shelf1Stock, 340)
     stockLayout(shelf1Stock2, 640)
 
+    //shuffle the original stock arrays
     shuffle(shelf2Stock, true)
     shuffle(shelf2Stock2, true)
 
+    //displaying the shelf stock
     stockLayout(shelf2Stock, 340)
     stockLayout(shelf2Stock2, 640)
 
+    //shuffle the original stock arrays
     shuffle(shelfMiddleStock, true)
     shuffle(shelfMiddleStock2, true)
     shuffle(shelfMiddleStock3, true)
 
+    //displaying the shelf stock
     stockLayout(shelfMiddleStock, 160)
     stockLayout(shelfMiddleStock2, 410)
     stockLayout(shelfMiddleStock3, 660)
 
+    //shuffle the original stock arrays
     shuffle(shelfMiddleStockN, true)
     shuffle(shelfMiddleStock2N, true)
     shuffle(shelfMiddleStock3N, true)
 
+    //displaying the shelf stock
     stockLayout(shelfMiddleStockN, 160)
     stockLayout(shelfMiddleStock2N, 410)
     stockLayout(shelfMiddleStock3N, 660)
@@ -281,8 +289,10 @@ function draw() {
         closeButton()
     }
 
+    //sets the currentHour int to the current hour of the device
     currentHour = hour()
 
+    //text size and leading changes for the cart list
     cartListText()
 
     // print(currentHour)
@@ -341,6 +351,7 @@ function draw() {
 //     // }
 // }
 
+//sets the positions for the items on the shelf
 function stockLayout(stock, y) {
     let slotWidth = 900 / stock.length
 
@@ -351,6 +362,7 @@ function stockLayout(stock, y) {
     }
 }
 
+//draws the stock with their prices (shelf 1 and 2)
 function drawStock2(stock) {
     for (let item of stock) {
         if (item.bought === true) continue
@@ -366,6 +378,7 @@ function drawStock2(stock) {
     }
 }
 
+//draws the stock with their prices (middle shelf)
 function drawStock3(stock) {
     for (let item of stock) {
         if (item.bought === true) continue
@@ -381,6 +394,8 @@ function drawStock3(stock) {
     }
 }
 
+//if the item is too expensive, dont buy
+//removes an item when bought and deducts the amount from bal
 function purchaseItem(item) {
 
     if (bal >= item.price) {
@@ -501,6 +516,8 @@ function cartListDisplayScreen() {
 }
 
 function cartListText() {
+
+    //manages the cart list text size and leading so the items all fit inside the paper
     if (cart.length > 9) {
         cartTextSize = 20
         cartTextLeading = 40
@@ -753,6 +770,7 @@ function drawShelf1() {
     drawStock2(shelf1Stock)
     drawStock2(shelf1Stock2)
 
+    //typing display
     noStroke()
     fill(255, 250, 250)
     rect(75, 30, 300, 50, 10)
@@ -788,6 +806,7 @@ function drawShelf2() {
 
     // rect(0, 0, 100, 100)
 
+    //crosshair
     push()
     stroke(255, 0, 0)
     strokeWeight(3)
@@ -835,6 +854,7 @@ function drawShelfMiddle() {
     // }
 
     //new thing
+    //draw stock according to the time of day
     for (let row of middleShelfShift()) {
         drawStock3(row)
     }
@@ -844,12 +864,15 @@ function drawShelfMiddle() {
 function drawCheckOut() {
     push()
 
+    //increase timer when the screen starts
     timer++
 
+    //link to herbert the goldfish
     if (timer >= 200) {
         window.location.href = 'https://sydneylttan-dot.github.io/cart253/prototypes/prototyping-arrays/prototyping-arrays-1/'
     }
 
+    //dark screen and text display
     fill(40)
     rect(0, 0, 1000, 800)
 
@@ -934,10 +957,12 @@ function mouseClicked() {
         cartListDisplay = false
     }
 
+    //shooting minigame
     if (sceneSelect.shelf2 === true) {
 
         let allShelf2 = [...shelf2Stock, ...shelf2Stock2,]
 
+        //if the player clicks on an item and has enough money for it, remove it
         for (let item of allShelf2) {
             if (item.bought === false && mouseX > item.x - 40 && mouseX < item.x + 40 && mouseY > item.y - 60 && mouseY < item.y + 60) {
                 purchaseItem(item)
@@ -945,10 +970,12 @@ function mouseClicked() {
         }
     }
 
+    //selecting stock from middle shelf
     if (sceneSelect.shelfMiddle === true) {
 
         let allShelf3 = middleShelfShift().flat()
 
+        //if the player clicks on an item and has enough money for it, remove it
         for (let item of allShelf3) {
             if (item.bought === false && mouseX > item.x - 40 && mouseX < item.x + 40 && mouseY > item.y - 60 && mouseY < item.y + 60) {
                 purchaseItem(item)
@@ -956,10 +983,11 @@ function mouseClicked() {
         }
     }
 
-    print(mouseX, mouseY)
+    // print(mouseX, mouseY)
 }
 
 //will change later for point and click
+//aha i did not
 function keyTyped() {
 
     //shopping list on/off
@@ -972,6 +1000,9 @@ function keyTyped() {
 
 
     //temporary scene changes (will change to point and click later)
+    //once again, did not change it lol
+
+    //go to entrance
     if (sceneSelect.interior === true && key === '1') {
         sceneSelect.interior = false
         sceneSelect.shopFront = true
@@ -980,6 +1011,7 @@ function keyTyped() {
         sceneSelect.shelfMiddle = false
     }
 
+    //go to corridor/lobby
     if (key === '2') {
         sceneSelect.interior = true
         sceneSelect.shopFront = false
@@ -988,6 +1020,7 @@ function keyTyped() {
         sceneSelect.shelfMiddle = false
     }
 
+    //go to shelf 1
     if (sceneSelect.interior === true && key === '3') {
         sceneSelect.shelf1 = true
         sceneSelect.interior = false
@@ -996,6 +1029,7 @@ function keyTyped() {
         sceneSelect.shelfMiddle = false
     }
 
+    //go to shelf 2
     if (sceneSelect.interior === true && key === '4') {
         sceneSelect.shelf2 = true
         sceneSelect.shelf1 = false
@@ -1004,6 +1038,7 @@ function keyTyped() {
         sceneSelect.shelfMiddle = false
     }
 
+    //go to middle shelf
     if (sceneSelect.interior === true && key === '5') {
         sceneSelect.shelf1 = false
         sceneSelect.interior = false
@@ -1012,15 +1047,21 @@ function keyTyped() {
         sceneSelect.shelfMiddle = true
     }
 
+    //check out confirmation screen pops up
     if (sceneSelect.interior === true && key === '6') {
         leaveConfirmationDisplay = true
     }
 
+    //typing detector/display
+    //only detects letter keys
     if (sceneSelect.shelf1 === true && canBuy === true) {
         if (/^[a-zA-Z]$/.test(event.key)) {
             userTyping += event.key
         }
 
+        //if the word typed matches the name of a product, remove said product
+        //ty pippin :')
+        //lower case and upper case both work
         for (let items of [...shelf1Stock, ...shelf1Stock2]) {
             if (!items.bought && userTyping.toLowerCase() === items.name.toLowerCase()) {
                 userTyping = ""
@@ -1032,14 +1073,25 @@ function keyTyped() {
 }
 
 function keyPressed() {
+    //delete button
+    //I DIDNT KNOW KEYTYPED WORKED FOR TYPED KEYS ONLY I SPENT SO LONG TRYING TO FIGURE OUT WHAT WASN'T WORKING
+    //SAME THING FOR ARROW KEYS AND ESC
     if (event.key === 'Backspace') {
         userTyping = userTyping.slice(0, -1)
         return false
     }
 
+    //closes shopping list with esc if it's up
     if (event.key === 'Escape') {
         if (shoppingListToggle === true) {
             shoppingListToggle = false
+        }
+    }
+
+    //closes cart list with esc if it's up
+    if (event.key === 'Escape') {
+        if (cartListDisplay === true) {
+            cartListDisplay = false
         }
     }
 }
@@ -1054,6 +1106,7 @@ function typingDetector() {
 }
 
 function middleShelfShift() {
+    //changes the stock for the middle shelf according to the time of day (resets at 6 AM and 6 PM)
     if (currentHour >= 6 && currentHour <= 17) {
         return [shelfMiddleStock, shelfMiddleStock2, shelfMiddleStock3]
     } else {
