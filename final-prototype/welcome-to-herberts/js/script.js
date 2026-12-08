@@ -59,6 +59,8 @@
 
 //VARIABLES
 
+let currentHour = undefined
+
 //whether the shopping list is on screen or not
 let shoppingListToggle = false
 
@@ -125,40 +127,40 @@ const shelf2Stock2 = [
 const shelfMiddleStock = [
     { name: 'Ice cream', draw: drawIceCream, price: 8 },
     { name: 'Cookies', draw: drawCookies, price: 5 },
-    { name: 'Mochi', draw: drawMochi, price: 10 },
+    { name: 'Ice cream', draw: drawIceCream, price: 8 },
 ]
 
 //array for the middle stock on the middle shelf (for day)
 const shelfMiddleStock2 = [
-    { name: 'Ice cream', draw: drawIceCream, price: 8 },
     { name: 'Cookies', draw: drawCookies, price: 5 },
-    { name: 'Mochi', draw: drawMochi, price: 10 },
+    { name: 'Cookies', draw: drawCookies, price: 5 },
+    { name: 'Ice cream', draw: drawIceCream, price: 8 },
 ]
 
 //array for the bottom stock on the middle shelf (for day)
 const shelfMiddleStock3 = [
     { name: 'Ice cream', draw: drawIceCream, price: 8 },
     { name: 'Cookies', draw: drawCookies, price: 5 },
-    { name: 'Mochi', draw: drawMochi, price: 10 },
+    { name: 'Ice cream', draw: drawIceCream, price: 8 },
 ]
 
 //arrays for the night variant of the freezer slot (top)
 const shelfMiddleStockN = [
-    { name: 'Ice cream', draw: drawIceCream, price: 8 },
+    { name: 'Cookies', draw: drawCookies, price: 5 },
     { name: 'Cookies', draw: drawCookies, price: 5 },
     { name: 'Mochi', draw: drawMochi, price: 10 },
 ]
 
 //arrays for the night variant of the freezer slot (middle)
 const shelfMiddleStock2N = [
-    { name: 'Ice cream', draw: drawIceCream, price: 8 },
+    { name: 'Mochi', draw: drawMochi, price: 10 },
     { name: 'Cookies', draw: drawCookies, price: 5 },
     { name: 'Mochi', draw: drawMochi, price: 10 },
 ]
 
 //arrays for the night variant of the freezer slot (bottom)
 const shelfMiddleStock3N = [
-    { name: 'Ice cream', draw: drawIceCream, price: 8 },
+    { name: 'Mochi', draw: drawMochi, price: 10 },
     { name: 'Cookies', draw: drawCookies, price: 5 },
     { name: 'Mochi', draw: drawMochi, price: 10 },
 ]
@@ -200,6 +202,10 @@ function setup() {
     shuffle(shelfMiddleStock2, true)
     shuffle(shelfMiddleStock3, true)
 
+    stockLayout(shelfMiddleStock, 160)
+    stockLayout(shelfMiddleStock2, 410)
+    stockLayout(shelfMiddleStock3, 660)
+
 }
 
 
@@ -240,6 +246,10 @@ function draw() {
     if (canBuy === false) {
         youreBroke()
     }
+
+    currentHour = minute()
+
+    print(currentHour)
 
 }
 
@@ -309,6 +319,21 @@ function drawStock2(stock) {
         textAlign(CENTER, CENTER)
         textSize(20)
         text('$' + item.price, item.x, item.y + 80)
+        pop()
+    }
+}
+
+function drawStock3(stock) {
+    for (let item of stock) {
+        if (item.bought === true) continue
+        item.draw(item.x, item.y)
+
+        push()
+        fill(40)
+        noStroke()
+        textAlign(CENTER, CENTER)
+        textSize(20)
+        text('$' + item.price, item.x, item.y + item.y2)
         pop()
     }
 }
@@ -656,10 +681,25 @@ function drawShelfMiddle() {
 
     rect(50, 550, 900, 200)
 
-    //call the functions that draw the suffled stock
-    drawStock(shelfMiddleStock, 160, 110)
-    drawStock(shelfMiddleStock2, 410, 110)
-    drawStock(shelfMiddleStock3, 660, 110)
+    if (currentHour < 37) {
+        //call the functions that draw the suffled stock
+        drawStock(shelfMiddleStock, 160, 110)
+        drawStock(shelfMiddleStock2, 410, 110)
+        drawStock(shelfMiddleStock3, 660, 110)
+
+        drawStock3(shelfMiddleStock)
+        drawStock3(shelfMiddleStock2)
+        drawStock3(shelfMiddleStock3)
+    } else if (currentHour > 39) {
+        drawStock(shelfMiddleStockN, 160, 110)
+        drawStock(shelfMiddleStock2N, 410, 110)
+        drawStock(shelfMiddleStock3N, 660, 110)
+
+        drawStock3(shelfMiddleStockN)
+        drawStock3(shelfMiddleStock2N)
+        drawStock3(shelfMiddleStock3N)
+    }
+
 }
 
 function drawCheckOut() {
@@ -747,9 +787,21 @@ function mouseClicked() {
 
     if (sceneSelect.shelf2 === true) {
 
-        let allShelf2 = [...shelf2Stock, ...shelf2Stock2]
+        let allShelf2 = [...shelf2Stock, ...shelf2Stock2,]
 
         for (let item of allShelf2) {
+            if (item.bought === false && mouseX > item.x - 40 && mouseX < item.x + 40 && mouseY > item.y - 60 && mouseY < item.y + 60) {
+                item.bought = true
+                bal -= item.price
+            }
+        }
+    }
+
+    if (sceneSelect.shelfMiddle === true) {
+
+        let allShelf3 = [...shelfMiddleStock, ...shelfMiddleStock2, ...shelfMiddleStock3]
+
+        for (let item of allShelf3) {
             if (item.bought === false && mouseX > item.x - 40 && mouseX < item.x + 40 && mouseY > item.y - 60 && mouseY < item.y + 60) {
                 item.bought = true
                 bal -= item.price
