@@ -181,6 +181,9 @@ let cart = []
 let cartTextSize = 25
 let cartTextLeading = 45
 
+//int that serves as a timer for how long the check out text should last
+let timer = 0
+
 //----------------------------------------------------------------------------------------------//
 
 //SETUP
@@ -201,6 +204,9 @@ function setup() {
     //shuffle the original stock arrays
     shuffle(shelf1Stock, true)
     shuffle(shelf1Stock2, true)
+
+    stockLayout(shelf1Stock, 340)
+    stockLayout(shelf1Stock2, 640)
 
     shuffle(shelf2Stock, true)
     shuffle(shelf2Stock2, true)
@@ -261,9 +267,11 @@ function draw() {
         herb = true
     }
 
-    if (canBuy === false) {
-        youreBroke()
-    }
+    //this thing does nothing anymore
+    //plz ignore
+    // if (canBuy === false) {
+    //     youreBroke()
+    // }
 
     if (cartListDisplay === true) {
         cartListDisplayScreen()
@@ -291,46 +299,47 @@ function draw() {
 
 //STOCK MANAGEMENT
 
-function drawStock(shelfStock, y, y2) {
-    let slotWidth = 900 / shelfStock.length
+//THIS DOESNT WORK PLZ IGNORE IT
+// function drawStock(shelfStock, y, y2) {
+//     let slotWidth = 900 / shelfStock.length
 
-    //draws all of the items on the shelf in a randomized order
-    for (let i = 0; i < shelfStock.length; i++) {
-        let item = shelfStock[i]
-        let x = 50 + slotWidth * i + slotWidth / 2
+//     //draws all of the items on the shelf in a randomized order
+//     for (let i = 0; i < shelfStock.length; i++) {
+//         let item = shelfStock[i]
+//         let x = 50 + slotWidth * i + slotWidth / 2
 
-        item.draw(x, y)
+//         item.draw(x, y)
 
-        //writes the price of each item below it
-        push()
-        fill(40)
-        noStroke()
-        textAlign(CENTER, CENTER)
-        textSize(20)
-        text('$' + item.price, x, y + y2)
-        pop()
+//         //writes the price of each item below it
+//         push()
+//         fill(40)
+//         noStroke()
+//         textAlign(CENTER, CENTER)
+//         textSize(20)
+//         text('$' + item.price, x, y + y2)
+//         pop()
 
-    }
+//     }
 
-    // for (let item of stock) {
-    //     if (item.bought === true) continue
-    //     item.draw(item.x, item.y)
-    //     push()
-    //     fill(40)
-    //     noStroke()
-    //     textAlign(CENTER, CENTER)
-    //     textSize(20)
-    //     text('$' + item.price, x, y + y2)
-    //     pop()
-    // }
+//     // for (let item of stock) {
+//     //     if (item.bought === true) continue
+//     //     item.draw(item.x, item.y)
+//     //     push()
+//     //     fill(40)
+//     //     noStroke()
+//     //     textAlign(CENTER, CENTER)
+//     //     textSize(20)
+//     //     text('$' + item.price, x, y + y2)
+//     //     pop()
+//     // }
 
-    // for (let i = 0; i < shelfStock.length; i++) {
-    //     let priceTag = shelfStock[i]
-    //     let x = 50 + slotWidth * i + slotWidth / 2
+//     // for (let i = 0; i < shelfStock.length; i++) {
+//     //     let priceTag = shelfStock[i]
+//     //     let x = 50 + slotWidth * i + slotWidth / 2
 
-    //     priceTag.draw(x, y)
-    // }
-}
+//     //     priceTag.draw(x, y)
+//     // }
+// }
 
 function stockLayout(stock, y) {
     let slotWidth = 900 / stock.length
@@ -373,11 +382,17 @@ function drawStock3(stock) {
 }
 
 function purchaseItem(item) {
-    if (item.bought === true) return
 
-    item.bought = true
-    cart.push(item.name)
-    bal -= item.price
+    if (bal >= item.price) {
+        if (item.bought === true) return
+
+        item.bought = true
+        cart.push(item.name)
+        bal -= item.price
+    } else if (bal > item.price) {
+        item.bought = false
+    }
+
 }
 
 //----------------------------------------------------------------------------------------------//
@@ -497,6 +512,16 @@ function cartListText() {
         cartTextLeading = 35
     }
 
+    if (cart.length > 13) {
+        cartTextSize = 15
+        cartTextLeading = 30
+    }
+
+    if (cart.length > 16) {
+        cartTextSize = 10
+        cartTextLeading = 25
+    }
+
 }
 
 function moneyCounterDisplay() {
@@ -511,7 +536,7 @@ function moneyCounterDisplay() {
     text('$' + bal, 760, 65)
 
     //makes sure the player can't go below $0
-    if (bal <= 2) {
+    if (bal === 0) {
         canBuy = false
     }
 }
@@ -539,14 +564,16 @@ function leaveConfirmationScreen() {
     pop()
 }
 
-function youreBroke() {
-    push()
-    textAlign(LEFT)
-    fill(255, 0, 0)
-    textSize(30)
-    text('Oops, seems like\nyou\'re out of money!', 85, 65)
-    pop()
-}
+
+//DOESNT DO ANYTHING ANYMORE
+// function youreBroke() {
+//     push()
+//     textAlign(LEFT)
+//     fill(255, 0, 0)
+//     textSize(30)
+//     text('Oops, seems like\nyou\'re out of money!', 85, 65)
+//     pop()
+// }
 
 //----------------------------------------------------------------------------------------------//
 
@@ -723,8 +750,8 @@ function drawShelf1() {
     rect(50, 500, 900, 200)
 
     //call the functions that draw the suffled stock
-    drawStock(shelf1Stock, 340, 80)
-    drawStock(shelf1Stock2, 640, 80)
+    drawStock2(shelf1Stock)
+    drawStock2(shelf1Stock2)
 
     noStroke()
     fill(255, 250, 250)
@@ -751,12 +778,13 @@ function drawShelf2() {
 
     rect(50, 500, 900, 200)
 
+    //DOESNT WORK
     //call the functions that draw the suffled stock
-    drawStock(shelf2Stock, 340, 80)
-    drawStock(shelf2Stock2, 640, 80)
+    // drawStock(shelf2Stock, 340, 80)
+    // drawStock(shelf2Stock2, 640, 80)
 
-    drawStock2(shelf1Stock)
-    drawStock2(shelf1Stock2)
+    drawStock2(shelf2Stock)
+    drawStock2(shelf2Stock2)
 
     // rect(0, 0, 100, 100)
 
@@ -815,6 +843,12 @@ function drawShelfMiddle() {
 
 function drawCheckOut() {
     push()
+
+    timer++
+
+    if (timer >= 200) {
+        window.location.href = 'https://sydneylttan-dot.github.io/cart253/prototypes/prototyping-arrays/prototyping-arrays-1/'
+    }
 
     fill(40)
     rect(0, 0, 1000, 800)
@@ -987,7 +1021,7 @@ function keyTyped() {
             userTyping += event.key
         }
 
-        for (let items of shelf1Stock) {
+        for (let items of [...shelf1Stock, ...shelf1Stock2]) {
             if (!items.bought && userTyping.toLowerCase() === items.name.toLowerCase()) {
                 userTyping = ""
                 purchaseItem(items)
