@@ -70,6 +70,9 @@ let leaveConfirmationDisplay = false;
 //becomes true if the player answer 'yes' to wanting to leave
 let canCheckOut = false;
 
+//whether the cart list is open or not
+let cartListDisplay = false
+
 //fish if true
 let herb = false;
 
@@ -171,6 +174,13 @@ let choice
 //detect what the player is typing in shelf 1
 let userTyping = "";
 
+//list of stuff that was bought
+let cart = []
+
+let cartTextSize = 25
+
+let cartTextLeading = 45
+
 //----------------------------------------------------------------------------------------------//
 
 //SETUP
@@ -231,12 +241,12 @@ function draw() {
 
     shoppingListButton()
     moneyCounterDisplay()
-
+    viewCartButton()
 
     shoppingListDisplay()
 
     if (shoppingListToggle === true) {
-        shoppingListCloseButton()
+        closeButton()
     }
 
     // print(sceneSelect.shopFront, sceneSelect.interior, sceneSelect.shelf1, sceneSelect.shelf2, sceneSelect.shelfMiddle)
@@ -255,9 +265,25 @@ function draw() {
         youreBroke()
     }
 
+    if (cartListDisplay === true) {
+        cartListDisplayScreen()
+    }
+
+    if (cartListDisplay === true) {
+        closeButton()
+    }
+
     currentHour = hour()
 
+    cartListText()
+
     // print(currentHour)
+
+    // print(cartListDisplay)
+
+    // console.log(cart[0])
+
+    print(cart.length)
 
 }
 
@@ -347,7 +373,11 @@ function drawStock3(stock) {
 }
 
 function purchaseItem(item) {
-    // if
+    if (item.bought === true) return
+
+    item.bought = true
+    cart.push(item.name)
+    bal -= item.price
 }
 
 //----------------------------------------------------------------------------------------------//
@@ -401,7 +431,7 @@ function shoppingListDisplay() {
 
 }
 
-function shoppingListCloseButton() {
+function closeButton() {
 
     //button
     noStroke()
@@ -412,6 +442,61 @@ function shoppingListCloseButton() {
     fill(50, 40, 40)
     quad(905, 55, 910, 55, 945, 95, 940, 95)
     quad(940, 55, 945, 55, 910, 95, 905, 95)
+}
+
+function viewCartButton() {
+    //rect in the back
+    push()
+    noStroke()
+    fill(255, 250, 250)
+    rect(900, 730, 50, 50, 10)
+
+    fill(0)
+    textSize(25)
+    textAlign(CENTER, CENTER)
+    text('253', 925, 756)
+    pop()
+
+}
+
+function cartListDisplayScreen() {
+
+    //displays the shopping list
+    if (cartListDisplay === true) {
+        noStroke()
+
+        //layer in the bg to lower the opacity of the rest of the screen
+        push()
+        fill(0, 0, 0, 50)
+        rect(0, 0, 1000, 800)
+
+        //paper
+        fill(255, 250, 250)
+        rect(250, 100, 500, 600)
+
+        //text with the randomized order
+        fill(0)
+        textSize(30)
+        textLeading(cartTextLeading)
+        text('Cart:', 280, 180)
+        textSize(cartTextSize)
+        text(cart.join("\n"), 280, 230)
+        pop()
+    }
+}
+
+function cartListText() {
+    if (cart.length > 9) {
+        cartTextSize = 20
+        cartTextLeading = 40
+        // print('wee')
+    }
+
+    if (cart.length > 12) {
+        cartTextSize = 15
+        cartTextLeading = 35
+    }
+
 }
 
 function moneyCounterDisplay() {
@@ -795,11 +880,15 @@ function mouseClicked() {
         }
     }
 
-    // if (sceneSelect.shelf2 === true) {
-    //     if (shelf2Stock.name === 'Tuna') {
-    //         print('tuna')
-    //     }
-    // }
+    //display cart list when clicking on 253 button
+    if (cartListDisplay === false && mouseX > 900 && mouseX < 950 && mouseY > 730 && mouseY < 780) {
+        cartListDisplay = true
+    }
+
+    //close cart list when clicking on x
+    if (cartListDisplay === true && mouseX > 900 && mouseX < 950 && mouseY > 50 && mouseY < 100) {
+        cartListDisplay = false
+    }
 
     if (sceneSelect.shelf2 === true) {
 
@@ -807,8 +896,7 @@ function mouseClicked() {
 
         for (let item of allShelf2) {
             if (item.bought === false && mouseX > item.x - 40 && mouseX < item.x + 40 && mouseY > item.y - 60 && mouseY < item.y + 60) {
-                item.bought = true
-                bal -= item.price
+                purchaseItem(item)
             }
         }
     }
@@ -819,8 +907,7 @@ function mouseClicked() {
 
         for (let item of allShelf3) {
             if (item.bought === false && mouseX > item.x - 40 && mouseX < item.x + 40 && mouseY > item.y - 60 && mouseY < item.y + 60) {
-                item.bought = true
-                bal -= item.price
+                purchaseItem(item)
             }
         }
     }
@@ -890,15 +977,12 @@ function keyTyped() {
             userTyping += event.key
         }
 
-        //add backspace button
         for (let items of shelf1Stock) {
-            if (userTyping === items.name.toLowerCase()) {
-                bal -= items.price
+            if (!items.bought && userTyping.toLowerCase() === items.name.toLowerCase()) {
                 userTyping = ""
+                purchaseItem(items)
             }
-
         }
-
     }
 
 }
